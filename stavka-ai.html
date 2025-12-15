@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stavka Balancing - Super Admin</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="admin-bg-animation">
+        <div class="admin-orb orb-1"></div>
+        <div class="admin-orb orb-2"></div>
+        <div class="admin-orb orb-3"></div>
+        <div class="admin-grid"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">OT</div>
+                <span class="logo-text">Super Admin</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"></path>
+                </svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Bosh sahifa</span>
+            </a>
+            <a href="users.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Foydalanuvchilar</span>
+            </a>
+            <a href="stavka-ai.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                <span>AI Stavka</span>
+            </a>
+            <a href="system.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+                <span>Tizim</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title">AI Stavka Balancing</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="ai-status-badge">
+                    <div class="status-dot active"></div>
+                    <span>AI Faol</span>
+                </div>
+                <div class="alerts-center" id="alertsCenter">
+                    <button class="alert-btn" id="alertBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <span class="alert-badge critical">5</span>
+                    </button>
+                </div>
+                <button class="notification-btn" id="notificationBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge">12</span>
+                </button>
+                <div class="user-menu" id="userMenu">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <div class="user-name" id="userName">Super Administrator</div>
+                            <div class="user-email" id="userEmail">admin@ochiqtaim.uz</div>
+                        </div>
+                        <button class="dropdown-item" id="logoutBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            <span>Chiqish</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- AI Overview Stats -->
+            <div class="super-stats-grid" style="margin-bottom: var(--spacing-xl);">
+                <div class="super-stat-card ai-alerts">
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon-large">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-content-large">
+                        <div class="stat-label-large">AI Tavsiyalar</div>
+                        <div class="stat-value-large" data-target="42">0</div>
+                        <div class="stat-change up">+8 bugun</div>
+                    </div>
+                    <div class="stat-sparkline">
+                        <svg viewBox="0 0 100 30" class="sparkline">
+                            <polyline points="0,20 20,18 40,15 60,12 80,10 100,8" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="super-stat-card applications">
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon-large">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-content-large">
+                        <div class="stat-label-large">Muvozanatlashtirilgan</div>
+                        <div class="stat-value-large" data-target="128">0</div>
+                        <div class="stat-change up">+15 bugun</div>
+                    </div>
+                    <div class="stat-sparkline">
+                        <svg viewBox="0 0 100 30" class="sparkline">
+                            <polyline points="0,25 20,22 40,18 60,15 80,12 100,10" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="super-stat-card schools">
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon-large">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <div class="stat-content-large">
+                        <div class="stat-label-large">Ogohlantirishlar</div>
+                        <div class="stat-value-large" data-target="18">0</div>
+                        <div class="stat-change down">-3 bugun</div>
+                    </div>
+                    <div class="stat-sparkline">
+                        <svg viewBox="0 0 100 30" class="sparkline">
+                            <polyline points="0,10 20,12 40,14 60,16 80,18 100,20" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Balancing Interface -->
+            <div class="analytics-grid">
+                <!-- AI Visualization -->
+                <div class="analytics-card ai-visualization-card">
+                    <div class="card-header-glow"></div>
+                    <div class="card-header">
+                        <h2 class="card-title">AI Muvozanatlashtirish</h2>
+                        <div class="card-actions">
+                            <button class="icon-btn" id="refreshAI" title="Yangilash">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <polyline points="1 20 1 14 7 14"></polyline>
+                                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="ai-balance-chart">
+                            <svg viewBox="0 0 400 300" class="balance-chart">
+                                <defs>
+                                    <linearGradient id="balanceGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:var(--neon-blue);stop-opacity:0.8" />
+                                        <stop offset="50%" style="stop-color:var(--neon-cyan);stop-opacity:0.6" />
+                                        <stop offset="100%" style="stop-color:#8B5CF6;stop-opacity:0.4" />
+                                    </linearGradient>
+                                    <filter id="glow">
+                                        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                        <feMerge>
+                                            <feMergeNode in="coloredBlur"/>
+                                            <feMergeNode in="SourceGraphic"/>
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+                                
+                                <!-- Balance visualization -->
+                                <circle cx="200" cy="150" r="100" fill="none" stroke="url(#balanceGradient)" stroke-width="4" opacity="0.3"/>
+                                <circle cx="200" cy="150" r="80" fill="none" stroke="var(--neon-blue)" stroke-width="2" opacity="0.5"/>
+                                
+                                <!-- Balance indicators -->
+                                <line x1="200" y1="50" x2="200" y2="250" stroke="var(--glass-border)" stroke-width="1" opacity="0.3"/>
+                                <line x1="100" y1="150" x2="300" y2="150" stroke="var(--glass-border)" stroke-width="1" opacity="0.3"/>
+                                
+                                <!-- Data points -->
+                                <circle cx="150" cy="120" r="8" fill="var(--neon-blue)" filter="url(#glow)">
+                                    <animate attributeName="r" values="8;12;8" dur="2s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="250" cy="120" r="8" fill="var(--neon-cyan)" filter="url(#glow)">
+                                    <animate attributeName="r" values="8;12;8" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="200" cy="100" r="8" fill="#8B5CF6" filter="url(#glow)">
+                                    <animate attributeName="r" values="8;12;8" dur="2s" begin="1s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="180" cy="180" r="8" fill="#10B981" filter="url(#glow)">
+                                    <animate attributeName="r" values="8;12;8" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+                                </circle>
+                                <circle cx="220" cy="200" r="8" fill="#FBBF24" filter="url(#glow)">
+                                    <animate attributeName="r" values="8;12;8" dur="2s" begin="0.75s" repeatCount="indefinite"/>
+                                </circle>
+                                
+                                <!-- Connection lines -->
+                                <line x1="200" y1="150" x2="150" y2="120" stroke="var(--neon-blue)" stroke-width="2" opacity="0.4"/>
+                                <line x1="200" y1="150" x2="250" y2="120" stroke="var(--neon-cyan)" stroke-width="2" opacity="0.4"/>
+                                <line x1="200" y1="150" x2="200" y2="100" stroke="#8B5CF6" stroke-width="2" opacity="0.4"/>
+                                <line x1="200" y1="150" x2="180" y2="180" stroke="#10B981" stroke-width="2" opacity="0.4"/>
+                                <line x1="200" y1="150" x2="220" y2="200" stroke="#FBBF24" stroke-width="2" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <div class="ai-balance-stats">
+                            <div class="balance-stat-item">
+                                <span class="balance-label">Muvozanat</span>
+                                <span class="balance-value">87%</span>
+                            </div>
+                            <div class="balance-stat-item">
+                                <span class="balance-label">Optimallik</span>
+                                <span class="balance-value">92%</span>
+                            </div>
+                            <div class="balance-stat-item">
+                                <span class="balance-label">Samaradorlik</span>
+                                <span class="balance-value">79%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Recommendations -->
+                <div class="analytics-card ai-recommendations-card">
+                    <div class="card-header-glow"></div>
+                    <div class="card-header">
+                        <h2 class="card-title">AI Tavsiyalar</h2>
+                        <button class="btn-secondary" id="applyAllBtn">Barchasini qo'llash</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="recommendations-list">
+                            <div class="recommendation-item critical">
+                                <div class="recommendation-icon critical">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                </div>
+                                <div class="recommendation-content">
+                                    <h4>Kritik: 15-sonli maktab</h4>
+                                    <p>Matematika o'qituvchisi kerak. AI tavsiyasi: 0.75 stavka oshirish.</p>
+                                    <span class="recommendation-impact">Yuqori ta'sir</span>
+                                </div>
+                                <button class="btn-primary apply-recommendation-btn" data-id="1">Qo'llash</button>
+                            </div>
+                            <div class="recommendation-item high">
+                                <div class="recommendation-icon high">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="recommendation-content">
+                                    <h4>Yuqori: 42-sonli maktab</h4>
+                                    <p>Fizika o'qituvchisi uchun stavka optimallashtirish kerak.</p>
+                                    <span class="recommendation-impact">O'rta ta'sir</span>
+                                </div>
+                                <button class="btn-primary apply-recommendation-btn" data-id="2">Qo'llash</button>
+                            </div>
+                            <div class="recommendation-item medium">
+                                <div class="recommendation-icon medium">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 11l3 3L22 4"></path>
+                                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                    </svg>
+                                </div>
+                                <div class="recommendation-content">
+                                    <h4>O'rta: Hududiy muvozanat</h4>
+                                    <p>Toshkent viloyatida stavka taqsimotini optimallashtirish.</p>
+                                    <span class="recommendation-impact">Past ta'sir</span>
+                                </div>
+                                <button class="btn-primary apply-recommendation-btn" data-id="3">Qo'llash</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Settings -->
+                <div class="analytics-card ai-settings-card">
+                    <div class="card-header-glow"></div>
+                    <div class="card-header">
+                        <h2 class="card-title">AI Sozlamalari</h2>
+                    </div>
+                    <div class="card-body">
+                        <form class="ai-settings-form" id="aiSettingsForm">
+                            <div class="form-group">
+                                <label for="aiSensitivity">AI Sezgirlik</label>
+                                <input type="range" id="aiSensitivity" min="0" max="100" value="75" class="range-input">
+                                <div class="range-value">75%</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="autoBalance">Avtomatik muvozanatlashtirish</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="autoBalance" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="notificationLevel">Bildirishnoma darajasi</label>
+                                <select id="notificationLevel" class="form-input">
+                                    <option value="all">Barchasi</option>
+                                    <option value="critical">Faqat kritik</option>
+                                    <option value="high">Yuqori va kritik</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="updateFrequency">Yangilanish chastotasi</label>
+                                <select id="updateFrequency" class="form-input">
+                                    <option value="realtime">Real vaqt</option>
+                                    <option value="hourly">Har soat</option>
+                                    <option value="daily">Kunlik</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary">Saqlash</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Balance History -->
+                <div class="analytics-card ai-history-card">
+                    <div class="card-header-glow"></div>
+                    <div class="card-header">
+                        <h2 class="card-title">Muvozanat tarixi</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="balance-history-chart">
+                            <svg viewBox="0 0 400 200" class="history-chart">
+                                <defs>
+                                    <linearGradient id="historyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" style="stop-color:var(--neon-blue);stop-opacity:0.6" />
+                                        <stop offset="100%" style="stop-color:var(--neon-blue);stop-opacity:0.1" />
+                                    </linearGradient>
+                                </defs>
+                                <polyline points="0,180 40,160 80,150 120,140 160,130 200,120 240,115 280,110 320,105 360,100 400,95" 
+                                    fill="url(#historyGradient)" 
+                                    stroke="var(--neon-blue)" 
+                                    stroke-width="3"/>
+                                <circle cx="400" cy="95" r="5" fill="var(--neon-blue)">
+                                    <animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite"/>
+                                </circle>
+                            </svg>
+                        </div>
+                        <div class="history-stats">
+                            <div class="history-stat-item">
+                                <span class="history-label">O'tgan hafta</span>
+                                <span class="history-value">+12%</span>
+                            </div>
+                            <div class="history-stat-item">
+                                <span class="history-label">O'tgan oy</span>
+                                <span class="history-value">+28%</span>
+                            </div>
+                            <div class="history-stat-item">
+                                <span class="history-label">Yil bo'yi</span>
+                                <span class="history-value">+45%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+    <script type="module" src="stavka-ai.js"></script>
+</body>
+</html>

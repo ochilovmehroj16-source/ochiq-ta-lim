@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ochiq Ta'lim – Yagona Raqamli Ta'lim Ekotizimi</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Animated Elements -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-pattern"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">OT</div>
+                <span class="logo-text">Ochiq Ta'lim</span>
+            </div>
+            <a href="login.html" class="login-btn" id="openLoginBtn">Kirish</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Ochiq Ta'lim</span>
+                    <span class="title-sub">Yagona Raqamli Ta'lim Ekotizimi</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Maktab, Maktabgacha ta'lim, Kollej, Hokimlik, Nomzod, Admin
+                </p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn-primary" id="startBtn">Boshlash</a>
+                    <button class="btn-secondary" id="learnMoreBtn">Batafsil</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Selection Cards -->
+    <section class="roles-section">
+        <div class="container">
+            <h2 class="section-title">Rolni tanlang</h2>
+            <div class="roles-grid">
+                <div class="role-card" data-role="candidate">
+                    <div class="role-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="role-title">Nomzod</h3>
+                    <p class="role-description">Ish o'rinlarini ko'rib chiqing va ariza bering</p>
+                    <div class="role-glow"></div>
+                </div>
+
+                <div class="role-card" data-role="school">
+                    <div class="role-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="role-title">Maktab</h3>
+                    <p class="role-description">Maktab boshqaruvi va arizalar</p>
+                    <div class="role-glow"></div>
+                </div>
+
+                <div class="role-card" data-role="preschool">
+                    <div class="role-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <h3 class="role-title">Maktabgacha ta'lim</h3>
+                    <p class="role-description">Bolalar ro'yxati va boshqaruv</p>
+                    <div class="role-glow"></div>
+                </div>
+
+                <div class="role-card" data-role="college">
+                    <div class="role-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="role-title">Kollej</h3>
+                    <p class="role-description">Guruhlar va o'quv jarayoni</p>
+                    <div class="role-glow"></div>
+                </div>
+
+                <div class="role-card" data-role="authority">
+                    <div class="role-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="role-title">Hokimlik</h3>
+                    <p class="role-description">Hududiy boshqaruv va statistika</p>
+                    <div class="role-glow"></div>
+                </div>
+
+                <div class="role-card" data-role="admin">
+                    <div class="role-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="role-title">Admin</h3>
+                    <p class="role-description">Tizim boshqaruvi va sozlamalar</p>
+                    <div class="role-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics-section">
+        <div class="container">
+            <h2 class="section-title">Statistika</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="12500">0</div>
+                    <div class="stat-label">Nomzodlar soni</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="3420">0</div>
+                    <div class="stat-label">Maktablar soni</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 6v6l4 2"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="2150">0</div>
+                    <div class="stat-label">Maktabgacha ta'lim</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="890">0</div>
+                    <div class="stat-label">Kollejlar</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </div>
+                    <div class="stat-number" data-target="14">0</div>
+                    <div class="stat-label">Hududlar</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-container">
+            <div class="modal-content">
+                <button class="modal-close" id="closeLoginBtn">&times;</button>
+                <div class="modal-header">
+                    <div class="modal-logo">
+                        <div class="logo-icon">OT</div>
+                    </div>
+                    <h2 class="modal-title">Tizimga kirish</h2>
+                    <p class="modal-subtitle">Hisobingizga kiring</p>
+                </div>
+
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required autocomplete="email">
+                        <div class="input-glow"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Parol</label>
+                        <input type="password" id="password" name="password" required autocomplete="current-password">
+                        <div class="input-glow"></div>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">Eslab qolish</span>
+                        </label>
+                    </div>
+
+                    <div class="form-info">
+                        <p class="info-text">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle; margin-right: 8px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            Rol email orqali avtomatik aniqlanadi
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <span>Kirish</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+
+                <div class="modal-footer">
+                    <a href="#" class="forgot-link">Parolni unutdingizmi?</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+

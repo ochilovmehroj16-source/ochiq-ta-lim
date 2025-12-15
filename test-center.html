@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test markazi - Ochiq Ta'lim</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">OT</div>
+                <span class="logo-text">Ochiq Ta'lim</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"></path>
+                </svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Bosh sahifa</span>
+            </a>
+            <a href="vacancies.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Ish o'rinlari</span>
+            </a>
+            <a href="applications.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span>Mening arizalarim</span>
+            </a>
+            <a href="test-center.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                <span>Test markazi</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title">Test markazi</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="test-timer" id="testTimer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span id="timerDisplay">00:00:00</span>
+                </div>
+                <div class="autosave-indicator" id="autosaveIndicator">
+                    <span class="autosave-text">Avtosaqlanmoqda...</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Warning Banner -->
+            <div class="warning-banner" id="warningBanner" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <div class="warning-content">
+                    <h3>Diqqat!</h3>
+                    <p>Oyna o'zgartirilgan yoki fokus yo'qolgan. Agar bu harakatlar takrorlansa, test avtomatik yakunlanadi.</p>
+                    <div class="warning-count">
+                        <span>Qolgan ogohlantirishlar: <strong id="warningCount">3</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Instructions -->
+            <div class="card test-instructions">
+                <div class="card-header">
+                    <h2 class="card-title">Test ko'rsatmalari</h2>
+                </div>
+                <div class="card-body">
+                    <ul class="instructions-list">
+                        <li>Test vaqti: <strong>60 daqiqa</strong></li>
+                        <li>Savollar soni: <strong>50 ta</strong></li>
+                        <li>Har bir to'g'ri javob: <strong>2 ball</strong></li>
+                        <li>Javoblar avtomatik saqlanadi</li>
+                        <li>Oyna o'zgartirish yoki fokus yo'qotish ogohlantiriladi</li>
+                        <li>Vaqt tugagach, test avtomatik yakunlanadi</li>
+                    </ul>
+                    <button class="btn-primary" id="startTestBtn">Testni boshlash</button>
+                </div>
+            </div>
+
+            <!-- Test Content -->
+            <div class="test-content" id="testContent" style="display: none;">
+                <div class="test-header-info">
+                    <div class="test-progress">
+                        <span>Savol <strong id="currentQuestion">1</strong> / <strong id="totalQuestions">50</strong></span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 2%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="test-question-card">
+                    <div class="question-header">
+                        <h3 id="questionText">Savol matni yuklanmoqda...</h3>
+                    </div>
+                    <div class="question-options" id="questionOptions">
+                        <!-- Options will be generated here -->
+                    </div>
+                </div>
+
+                <div class="test-navigation">
+                    <button class="btn-secondary" id="prevQuestionBtn" disabled>Oldingi</button>
+                    <div class="question-numbers" id="questionNumbers">
+                        <!-- Question numbers will be generated here -->
+                    </div>
+                    <button class="btn-primary" id="nextQuestionBtn">Keyingi</button>
+                </div>
+
+                <div class="test-actions">
+                    <button class="btn-secondary" id="markForReviewBtn">Ko'rib chiqish uchun belgilash</button>
+                    <button class="btn-primary" id="submitTestBtn">Testni yakunlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Confirmation Modal -->
+    <div class="modal-overlay" id="submitModal">
+        <div class="modal-container">
+            <div class="modal-content">
+                <h2 class="modal-title">Testni yakunlash</h2>
+                <p class="modal-subtitle">Siz testni yakunlashni xohlaysizmi?</p>
+                <div class="submit-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Javob berilgan:</span>
+                        <span class="stat-value" id="answeredCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Ko'rib chiqish:</span>
+                        <span class="stat-value" id="reviewCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Javob berilmagan:</span>
+                        <span class="stat-value" id="unansweredCount">0</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-secondary" id="cancelSubmitBtn">Bekor qilish</button>
+                    <button class="btn-primary" id="confirmSubmitBtn">Yakunlash</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+    <script type="module" src="test-center.js"></script>
+</body>
+</html>

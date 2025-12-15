@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ish o'rinlari - Ochiq Ta'lim</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">OT</div>
+                <span class="logo-text">Ochiq Ta'lim</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 12h18M3 6h18M3 18h18"></path>
+                </svg>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Bosh sahifa</span>
+            </a>
+            <a href="vacancies.html" class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Ish o'rinlari</span>
+            </a>
+            <a href="applications.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span>Mening arizalarim</span>
+            </a>
+            <a href="test-center.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                <span>Test markazi</span>
+            </a>
+            <a href="profile.html" class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title">Ish o'rinlari</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="notification-btn" id="notificationBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu" id="userMenu">
+                    <div class="user-avatar" id="userAvatar">N</div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <div class="user-name" id="userName">Nomzod</div>
+                            <div class="user-email" id="userEmail">candidate@example.com</div>
+                        </div>
+                        <a href="profile.html" class="dropdown-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Profil</span>
+                        </a>
+                        <button class="dropdown-item" id="logoutBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            <span>Chiqish</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Filters Section -->
+            <div class="card filters-card">
+                <div class="card-body">
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label for="filterSubject">Fan</label>
+                            <select id="filterSubject" class="filter-select">
+                                <option value="">Barcha fanlar</option>
+                                <option value="matematika">Matematika</option>
+                                <option value="fizika">Fizika</option>
+                                <option value="kimyo">Kimyo</option>
+                                <option value="biologiya">Biologiya</option>
+                                <option value="tarix">Tarix</option>
+                                <option value="adabiyot">Adabiyot</option>
+                                <option value="ingliz-tili">Ingliz tili</option>
+                                <option value="rus-tili">Rus tili</option>
+                                <option value="informatika">Informatika</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterRegion">Hudud</label>
+                            <select id="filterRegion" class="filter-select">
+                                <option value="">Barcha hududlar</option>
+                                <option value="toshkent">Toshkent shahri</option>
+                                <option value="toshkent-viloyati">Toshkent viloyati</option>
+                                <option value="samarqand">Samarqand</option>
+                                <option value="buxoro">Buxoro</option>
+                                <option value="andijon">Andijon</option>
+                                <option value="fargona">Farg'ona</option>
+                                <option value="namangan">Namangan</option>
+                                <option value="qashqadaryo">Qashqadaryo</option>
+                                <option value="surxondaryo">Surxondaryo</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterRate">Stavka</label>
+                            <select id="filterRate" class="filter-select">
+                                <option value="">Barcha stavkalar</option>
+                                <option value="0.25">0.25 stavka</option>
+                                <option value="0.5">0.5 stavka</option>
+                                <option value="0.75">0.75 stavka</option>
+                                <option value="1.0">1.0 stavka</option>
+                                <option value="1.25">1.25 stavka</option>
+                                <option value="1.5">1.5 stavka</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="filterSort">Saralash</label>
+                            <select id="filterSort" class="filter-select">
+                                <option value="newest">Yangi</option>
+                                <option value="oldest">Eski</option>
+                                <option value="rate-high">Stavka (yuqoridan)</option>
+                                <option value="rate-low">Stavka (pastdan)</option>
+                            </select>
+                        </div>
+                        <div class="filter-actions">
+                            <button class="btn-secondary" id="resetFilters">Tozalash</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Count -->
+            <div class="results-header">
+                <h2>Topildi: <span id="resultsCount">127</span> ta vakansiya</h2>
+            </div>
+
+            <!-- Vacancies Grid -->
+            <div class="vacancies-grid" id="vacanciesGrid">
+                <!-- Vacancy cards will be generated here -->
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more-section">
+                <button class="btn-primary" id="loadMoreBtn">Yana yuklash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div class="modal-overlay" id="applicationModal">
+        <div class="modal-container">
+            <div class="modal-content">
+                <button class="modal-close" id="closeApplicationModal">&times;</button>
+                <div class="modal-header">
+                    <h2 class="modal-title">Ariza yuborish</h2>
+                    <p class="modal-subtitle" id="modalVacancyTitle">Matematika o'qituvchisi - 15-sonli maktab</p>
+                </div>
+                <form class="application-form" id="applicationForm">
+                    <div class="form-group">
+                        <label for="coverLetter">Qisqacha ma'lumot</label>
+                        <textarea id="coverLetter" name="coverLetter" rows="5" placeholder="O'zingiz haqingizda qisqacha ma'lumot bering..." required></textarea>
+                        <div class="char-count"><span id="charCount">0</span> / 500</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Tajriba (yil)</label>
+                        <input type="number" id="experience" name="experience" min="0" max="50" placeholder="Masalan: 5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="education">Ma'lumot</label>
+                        <select id="education" name="education" required>
+                            <option value="">Tanlang</option>
+                            <option value="oliy">Oliy</option>
+                            <option value="orta-maxsus">O'rta maxsus</option>
+                            <option value="umumiy-orta">Umumiy o'rta</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="documents">Hujjatlar</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                            <p>Fayllarni bu yerga sudrab tashlang yoki <span>bosing</span></p>
+                            <input type="file" id="documents" name="documents" multiple accept=".pdf,.doc,.docx" style="display: none;">
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelApplication">Bekor qilish</button>
+                        <button type="submit" class="btn-primary">Arizani yuborish</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="dashboard.js"></script>
+    <script type="module" src="vacancies.js"></script>
+</body>
+</html>
